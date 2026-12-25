@@ -36,6 +36,9 @@ function makeRegistry() {
   let failure
   const registry = {
     calls,
+    get archived() {
+      return archived
+    },
     get archivedSessionIds() {
       return archived
     },
