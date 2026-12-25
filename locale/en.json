@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Goal archive",
+    "description": "Archives a session automatically once its goal completes and the agent goes idle. Only top-level sessions are archived; subagent sessions are skipped. Direct human input after completion cancels archival, and queued work delays it until the inbox is empty. If a job, subagent, or scheduled task is still active, the workspace registry refuses and the session stays visible. Already archived sessions are untouched. No options; idle compaction then skips these sessions, saving tokens. Requires the goal and workspace registry services, and does nothing where either is absent. When disabled, nothing is archived."
+  }
+}

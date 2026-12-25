@@ -1,0 +1,8 @@
+# Automatic archive on goal completion.
+# Install: dsh plugin add "github:anthony1x6000/dsh-goal-archive#main"
+# No configuration: archives a top-level session once its goal is complete,
+# its agent is idle, and no direct human input arrived after the completion.
+- insert:
+    - id: goal-archive
+      name: 'dsh-goal-archive'
+      config: {}

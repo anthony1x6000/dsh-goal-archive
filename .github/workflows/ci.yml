@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: locale parses and exports display metadata
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const locale = JSON.parse(readFileSync('locale/en.json', 'utf8'))
+            if (!locale.meta?.title || !locale.meta?.description) throw new Error('locale metadata missing')
+          "
+      - name: icon is valid standalone SVG
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs'
+            const svg = readFileSync('icon.svg', 'utf8')
+            if (!/^<svg[\s\S]*<\/svg>\s*$/.test(svg) || Buffer.byteLength(svg) > 262144) throw new Error('bad icon')
+            for (const banned of ['<script', '<style', '<text', '<foreignObject', '<image', 'onload=']) {
+              if (svg.includes(banned)) throw new Error('icon contains ' + banned)
+            }
+          "
